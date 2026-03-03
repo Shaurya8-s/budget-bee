@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0A0F1C;
+  --foreground: #ffffff;
+  --honey-gold: #FACC15;
+  --matte-black: #0B0F19;
+  --deep-navy: #0A0F1C;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-honey-gold: var(--honey-gold);
+  --color-matte-black: var(--matte-black);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .animate-in {
+    animation-duration: 1000ms;
+    animation-fill-mode: both;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .fade-in {
+    animation-name: fadeIn;
+  }
+
+  .zoom-in {
+    animation-name: zoomIn;
+  }
+
+  .slide-in-from-top-full {
+    animation-name: slideInFromTopFull;
+  }
+
+  .slide-in-from-bottom-12 {
+    animation-name: slideInFromBottom12;
+  }
+
+  .slide-in-from-bottom-8 {
+    animation-name: slideInFromBottom8;
+  }
+
+  .slide-in-from-bottom-24 {
+    animation-name: slideInFromBottom24;
+  }
+
+  .perspective-reveal {
+    animation-name: perspectiveReveal;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .delay-700 {
+    animation-delay: 700ms;
+  }
+
+  .delay-1000 {
+    animation-delay: 1000ms;
+  }
+
+  .delay-1200 {
+    animation-delay: 1200ms;
+  }
+
+  .duration-1500 {
+    animation-duration: 1500ms;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInFromTopFull {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom12 {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom8 {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromBottom24 {
+  from {
+    opacity: 0;
+    transform: translateY(6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes perspectiveReveal {
+  from {
+    opacity: 0;
+    transform: perspective(2000px) rotateX(20deg) translateY(12rem) scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: perspective(2000px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
